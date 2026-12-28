@@ -1,0 +1,69 @@
+// Family Health Record: native Java app, framework widgets only, no third-party libraries.
+plugins {
+    id 'com.android.application'
+}
+
+// Signing values come from an untracked keystore.properties (see keystore.properties.example).
+def keystoreFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    // Package of the R class and the Java sources. Keep it fixed; it is not the store identity.
+    namespace 'com.tsi.kidsmed'
+    compileSdk 36
+
+    defaultConfig {
+        // The store identity. DECIDE THIS BEFORE THE FIRST UPLOAD: it can never change afterwards.
+        applicationId 'com.tsi.kidsmed'
+        minSdk 24
+        targetSdk 36
+        versionCode 17   // 15 was APK 5.8, 16 was 5.9; Play needs a higher number for every upload.
+        versionName '6.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Shrinking is off on purpose: the app has never been tested with R8 rules.
+            minifyEnabled false
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        // First builds should not stop on lint findings; review the report instead.
+        abortOnError false
+    }
+
+    bundle {
+        language {
+            // Keep both languages in every install; the app has its own language switch.
+            enableSplit = false
+        }
+    }
+}
+
+dependencies {
+    // Offline text reading for "Scan a prescription photo". No network, no analytics.
+    implementation 'cz.adaptech.tesseract4android:tesseract4android:4.9.0'
+}

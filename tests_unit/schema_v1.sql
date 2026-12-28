@@ -1,0 +1,9 @@
+-- Database of app 1.0 and 1.1 (user_version 1). Do not edit.
+CREATE TABLE child(id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, dob TEXT, gender TEXT, blood TEXT, height TEXT, weight TEXT, allergies TEXT, history TEXT);
+CREATE TABLE avoid(id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL REFERENCES child(id) ON DELETE CASCADE, name TEXT, reason TEXT);
+CREATE TABLE visit(id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL REFERENCES child(id) ON DELETE CASCADE, date TEXT, hospital TEXT, doctor TEXT, symptoms TEXT, treatment TEXT);
+CREATE TABLE medicine(id INTEGER PRIMARY KEY AUTOINCREMENT, visit_id INTEGER NOT NULL REFERENCES visit(id) ON DELETE CASCADE, name TEXT, type TEXT, dose TEXT, frequency TEXT, days TEXT, notes TEXT, bought INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE purchase(id INTEGER PRIMARY KEY AUTOINCREMENT, visit_id INTEGER NOT NULL REFERENCES visit(id) ON DELETE CASCADE, date TEXT, note TEXT);
+CREATE TABLE vaccination(id INTEGER PRIMARY KEY AUTOINCREMENT, child_id INTEGER NOT NULL REFERENCES child(id) ON DELETE CASCADE, name TEXT, dose INTEGER, given TEXT, due TEXT, notes TEXT);
+CREATE TABLE photo(id INTEGER PRIMARY KEY AUTOINCREMENT, owner_type TEXT, owner_id INTEGER, file TEXT);
+CREATE INDEX photo_owner ON photo(owner_type, owner_id);

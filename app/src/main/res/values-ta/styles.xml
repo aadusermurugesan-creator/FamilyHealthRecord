@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tamil: extra letter spacing breaks the joining of consonants and vowel signs, so the
+         section heading style is repeated here without it. Keep in step with values/styles.xml. -->
+    <style name="Text_Section" parent="">
+        <item name="android:textSize">@dimen/text_section</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:fontFamily">sans-serif-bold</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>

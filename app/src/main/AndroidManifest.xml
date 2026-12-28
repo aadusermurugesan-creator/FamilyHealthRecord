@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+
+    <!-- No INTERNET permission: all data stays on the device. No CAMERA permission: the
+         system camera app takes the photos. -->
+    <!-- Guard: no library may add network access. The app reads prescriptions on the phone. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Fingerprint unlock of the app lock. -->
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- On-time medicine reminders; the user can grant or refuse it on Android 12 and later. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Only to say "needs internet" before handing a medicine name to the browser. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".App"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="false">
+
+        <activity android:name=".ui.MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.ChildFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.ChildActivity" android:exported="false" />
+        <activity android:name=".ui.FamilyListActivity" android:exported="false" />
+        <activity android:name=".ui.DoseHistoryActivity" android:exported="false" />
+        <activity android:name=".ui.AvoidFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.VisitListActivity" android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
+        <activity android:name=".ui.VisitFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.VisitActivity" android:exported="false" />
+        <activity android:name=".ui.MedicineFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.MedicineHistoryActivity" android:exported="false"
+            android:windowSoftInputMode="stateHidden" />
+        <activity android:name=".ui.PurchaseFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.VaccinationListActivity" android:exported="false" />
+        <activity android:name=".ui.VaccinationFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.PhotoViewActivity" android:exported="false" />
+        <activity android:name=".ui.BackupActivity" android:exported="false" />
+
+        <activity android:name=".ui.WelcomeActivity" android:exported="false"
+            android:theme="@style/AppTheme.NoBar" />
+        <activity android:name=".ui.TimelineActivity" android:exported="false" />
+        <activity android:name=".ui.ReportsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.MoreActivity" android:exported="false" />
+        <activity android:name=".ui.SearchActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.RecordFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.RecordDetailActivity" android:exported="false" />
+        <activity android:name=".ui.MedicineDetailActivity" android:exported="false" />
+        <activity android:name=".ui.PdfViewActivity" android:exported="false" />
+        <activity android:name=".ui.ShareActivity" android:exported="false" />
+        <activity android:name=".ui.AboutActivity" android:exported="false" />
+
+        <activity android:name=".ui.LockActivity" android:exported="false"
+            android:theme="@style/AppTheme.NoBar"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.AppLockActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.EmergencyActivity" android:exported="false" />
+        <activity android:name=".ui.EmergencyEditActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity android:name=".ui.EmergencyLockActivity" android:exported="false" />
+        <activity android:name=".ui.ReminderListActivity" android:exported="false" />
+        <activity android:name=".ui.ReminderFormActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <activity android:name=".ui.AutoBackupActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
+
+        <service android:name=".data.BackupJob" android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <provider
+            android:name=".data.ShareProvider"
+            android:authorities="com.tsi.kidsmed.share"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <provider
+            android:name=".data.CameraProvider"
+            android:authorities="com.tsi.kidsmed.camera"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
+        <receiver android:name=".reminder.AlarmReceiver" android:exported="false" />
+        <receiver android:name=".reminder.MedicineAlarmReceiver" android:exported="false" />
+        <receiver android:name=".reminder.MedicineActionReceiver" android:exported="false" />
+        <receiver android:name=".reminder.RescheduleReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

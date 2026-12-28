@@ -1,0 +1,10 @@
+# Never commit signing material.
+keystore.properties
+*.jks
+*.keystore
+keystore.pass
+local.properties
+.gradle/
+build/
+app/build/
+.idea/
