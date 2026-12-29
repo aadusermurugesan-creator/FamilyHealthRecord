@@ -34,7 +34,14 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Build test-signed APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          # Maven Central sometimes answers "429 Too Many Requests" to shared runners: try again.
+          ok=0
+          for attempt in 1 2 3; do
+            if gradle assembleDebug --no-daemon; then ok=1; break; fi
+            echo "Attempt $attempt failed, waiting 60 seconds"; sleep 60
+          done
+          test "$ok" = 1
 
       - name: Check that the APK has no internet permission
         run: |
@@ -60,7 +67,12 @@ jobs:
             echo "keyAlias=${{ secrets.KEY_ALIAS }}"
             echo "keyPassword=${{ secrets.KEY_PASSWORD }}"
           } > keystore.properties
-          gradle assembleRelease bundleRelease --no-daemon
+          ok=0
+          for attempt in 1 2 3; do
+            if gradle assembleRelease bundleRelease --no-daemon; then ok=1; break; fi
+            echo "Attempt $attempt failed, waiting 60 seconds"; sleep 60
+          done
+          test "$ok" = 1
           rm -f keystore.properties "$RUNNER_TEMP/release.jks"
 
       - uses: actions/upload-artifact@v4
