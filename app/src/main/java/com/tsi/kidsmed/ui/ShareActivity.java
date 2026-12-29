@@ -45,7 +45,7 @@ public class ShareActivity extends BaseActivity {
             if (childId == 0 && repo.children().size() == 1) {
                 childId = repo.children().get(0).id;
             }
-            chosen.add(SummaryPdf.PROFILE);
+            selectDefaults();
         } else {
             childId = state.getLong("child");
             photos = state.getBoolean("photos");
@@ -92,7 +92,8 @@ public class ShareActivity extends BaseActivity {
                                 if (id != childId) {
                                     childId = id;
                                     chosen.clear();
-                                    chosen.add(SummaryPdf.PROFILE);
+                                    childId = id;
+                                    selectDefaults();
                                 }
                                 refresh();
                             }
@@ -105,6 +106,9 @@ public class ShareActivity extends BaseActivity {
         ui.section(content, getString(R.string.records_to_include));
         LinearLayout card = ui.card(content, (View.OnClickListener) null);
         option(card, SummaryPdf.PROFILE, getString(R.string.include_health));
+        if (child.hasInsurance()) {
+            option(card, SummaryPdf.INSURANCE, getString(R.string.include_insurance));
+        }
         for (Visit v : repo.visits(childId)) {
             option(card, "visit:" + v.id, getString(R.string.visit_option, Dates.display(v.date), v.hospital));
         }
@@ -125,6 +129,15 @@ public class ShareActivity extends BaseActivity {
                 photos = checked;
             }
         });
+    }
+
+    /** The profile is ticked at first, and the insurance details too when some are recorded. */
+    private void selectDefaults() {
+        chosen.add(SummaryPdf.PROFILE);
+        Child current = repo.child(childId);
+        if (current != null && current.hasInsurance()) {
+            chosen.add(SummaryPdf.INSURANCE);
+        }
     }
 
     private void option(LinearLayout parent, final String key, String label) {

@@ -570,7 +570,7 @@
     <string name="create_profile">Create another profile</string>
     <string name="your_data">Your data</string>
     <string name="data_location">Photos and PDFs are stored encrypted in this app\'s private storage on this phone. They do not appear in the Gallery app. Uninstalling the app or clearing its data deletes them, so make a backup.</string>
-    <string name="version_note">Version 6.0. The app has no internet access. It records information and gives no medical advice.</string>
+    <string name="version_note">Version 6.1. The app has no internet access. It records information and gives no medical advice.</string>
     <string name="language">Language / மொழி</string>
     <string name="language_detail">English, தமிழ்</string>
     <string name="language_phone">Same as the phone</string>
@@ -848,4 +848,23 @@
         <item quantity="one">%1$d recorded</item>
         <item quantity="other">%1$d recorded</item>
     </plurals>
+    <string name="pdf_header">Health summary</string>
+    <string name="pdf_page">Page %1$d</string>
+    <string name="pdf_footer">Family Health Record  |  %1$s</string>
+    <string name="insurance">Insurance details</string>
+    <string name="insurance_hint">Optional. Fill in only what you have.</string>
+    <string name="ins_provider">Insurance company</string>
+    <string name="ins_policy">Policy number</string>
+    <string name="ins_holder">Policy holder name</string>
+    <string name="ins_valid">Valid till</string>
+    <string name="ins_helpline">Claims helpline number</string>
+    <string name="ins_notes">Notes (TPA, card number, cover amount)</string>
+    <string name="include_insurance">Insurance details</string>
+    <string name="call_helpline">Call the claims helpline</string>
+    <string name="pill_allergy">Allergy</string>
+    <string name="pill_insured">Insured</string>
+    <string name="member_options">Options for %1$s</string>
+    <string name="open_profile">Open profile</string>
+    <string name="add_insurance">Add insurance details (optional)</string>
+    <string name="ins_expired">Expired</string>
 </resources>

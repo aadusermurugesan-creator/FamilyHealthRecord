@@ -570,7 +570,7 @@
     <string name="create_profile">மற்றொரு சுயவிவரத்தை உருவாக்கு</string>
     <string name="your_data">உங்கள் தரவு</string>
     <string name="data_location">படங்களும் PDF-களும் இந்தப் போனில் இந்தச் செயலியின் தனிச் சேமிப்பில் மறையாக்கம் செய்யப்பட்டு உள்ளன. அவை கேலரியில் தெரியாது. செயலியை நீக்கினாலோ தரவை அழித்தாலோ அவையும் அழியும்; எனவே காப்புப் பிரதி எடுக்கவும்.</string>
-    <string name="version_note">பதிப்பு 6.0. செயலிக்கு இணைய அனுமதி இல்லை. இது தகவலைப் பதிவு செய்யும்; மருத்துவ ஆலோசனை தராது.</string>
+    <string name="version_note">பதிப்பு 6.1. செயலிக்கு இணைய அனுமதி இல்லை. இது தகவலைப் பதிவு செய்யும்; மருத்துவ ஆலோசனை தராது.</string>
     <string name="language">மொழி / Language</string>
     <string name="language_detail">தமிழ், English</string>
     <string name="language_phone">போனின் மொழி</string>
@@ -848,4 +848,23 @@
         <item quantity="one">%1$d பதிவு</item>
         <item quantity="other">%1$d பதிவுகள்</item>
     </plurals>
+    <string name="pdf_header">உடல்நலச் சுருக்கம்</string>
+    <string name="pdf_page">பக்கம் %1$d</string>
+    <string name="pdf_footer">குடும்ப உடல்நலப் பதிவு  |  %1$s</string>
+    <string name="insurance">காப்பீட்டு விவரங்கள்</string>
+    <string name="insurance_hint">விருப்பத்திற்குரியது. உங்களிடம் உள்ளதை மட்டும் நிரப்பவும்.</string>
+    <string name="ins_provider">காப்பீட்டு நிறுவனம்</string>
+    <string name="ins_policy">பாலிசி எண்</string>
+    <string name="ins_holder">பாலிசிதாரர் பெயர்</string>
+    <string name="ins_valid">செல்லுபடியாகும் தேதி</string>
+    <string name="ins_helpline">க்ளெய்ம் உதவி எண்</string>
+    <string name="ins_notes">குறிப்புகள் (TPA, அட்டை எண், காப்பீட்டுத் தொகை)</string>
+    <string name="include_insurance">காப்பீட்டு விவரங்கள்</string>
+    <string name="call_helpline">க்ளெய்ம் உதவி எண்ணை அழைக்க</string>
+    <string name="pill_allergy">ஒவ்வாமை</string>
+    <string name="pill_insured">காப்பீடு</string>
+    <string name="member_options">%1$s க்கான விருப்பங்கள்</string>
+    <string name="open_profile">சுயவிவரத்தைத் திற</string>
+    <string name="add_insurance">காப்பீட்டு விவரங்களைச் சேர்க்க (விருப்பம்)</string>
+    <string name="ins_expired">காலாவதியானது</string>
 </resources>

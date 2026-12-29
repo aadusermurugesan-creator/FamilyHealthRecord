@@ -152,6 +152,43 @@ public class ChildActivity extends BaseActivity {
         ui.detail(profile, getString(R.string.weight), child.weight.isEmpty() ? ""
                 : getString(R.string.kg_value, child.weight));
         ui.detail(profile, getString(R.string.medical_history), child.history);
+        showInsurance(child);
+    }
+
+    /** Optional insurance details; when none are recorded, only a quiet link to add them. */
+    private void showInsurance(final Child child) {
+        final View.OnClickListener edit = new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(intent(ChildFormActivity.class, CHILD_ID, child.id)
+                        .putExtra(ID, child.id));
+            }
+        };
+        if (!child.hasInsurance()) {
+            ui.linkEnd(content, getString(R.string.add_insurance), edit);
+            return;
+        }
+        ui.section(content, getString(R.string.insurance));
+        LinearLayout card = ui.card(content, edit);
+        ui.detail(card, getString(R.string.ins_provider), child.insProvider);
+        ui.detail(card, getString(R.string.ins_policy), child.insPolicy);
+        ui.detail(card, getString(R.string.ins_holder), child.insHolder);
+        if (!child.insValidTill.isEmpty()) {
+            boolean expired = child.insValidTill.compareTo(Dates.today()) < 0;
+            ui.detail(card, getString(R.string.ins_valid), Dates.display(child.insValidTill)
+                    + (expired ? " (" + getString(R.string.ins_expired) + ")" : ""));
+        }
+        ui.detail(card, getString(R.string.ins_notes), child.insNotes);
+        if (!child.insHelpline.isEmpty()) {
+            ui.detail(card, getString(R.string.ins_helpline), child.insHelpline);
+            ui.secondaryButton(card, getString(R.string.call_helpline),
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            EmergencyCardView.dial(ChildActivity.this, child.insHelpline);
+                        }
+                    });
+        }
     }
 
     /**

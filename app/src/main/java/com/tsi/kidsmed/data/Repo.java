@@ -99,6 +99,12 @@ public final class Repo {
             x.history = text(c, "history");
             x.relationship = text(c, "relationship");
             x.currentMedicines = text(c, "current_medicines");
+            x.insProvider = text(c, "ins_provider");
+            x.insPolicy = text(c, "ins_policy");
+            x.insHolder = text(c, "ins_holder");
+            x.insValidTill = text(c, "ins_valid");
+            x.insHelpline = text(c, "ins_helpline");
+            x.insNotes = text(c, "ins_notes");
             return x;
         }
     };
@@ -123,6 +129,12 @@ public final class Repo {
         v.put("history", x.history);
         v.put("relationship", x.relationship);
         v.put("current_medicines", x.currentMedicines);
+        v.put("ins_provider", x.insProvider);
+        v.put("ins_policy", x.insPolicy);
+        v.put("ins_holder", x.insHolder);
+        v.put("ins_valid", x.insValidTill);
+        v.put("ins_helpline", x.insHelpline);
+        v.put("ins_notes", x.insNotes);
         return x.id = save("child", x.id, v);
     }
 

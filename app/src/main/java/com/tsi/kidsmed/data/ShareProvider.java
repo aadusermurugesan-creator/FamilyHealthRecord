@@ -9,7 +9,7 @@ import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.OpenableColumns;
 
-import com.tsi.kidsmed.logic.BackupArchive;
+import com.tsi.kidsmed.logic.ReportName;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -34,8 +34,7 @@ public class ShareProvider extends ContentProvider {
 
     private File resolve(Uri uri) throws FileNotFoundException {
         String name = uri.getLastPathSegment();
-        if (uri.getPathSegments().size() != 1 || !BackupArchive.isSafeName(name)
-                || !name.endsWith(".pdf")) {
+        if (uri.getPathSegments().size() != 1 || !ReportName.isSafe(name)) {
             throw new FileNotFoundException("Invalid address");
         }
         File file = new File(directory(getContext()), name);

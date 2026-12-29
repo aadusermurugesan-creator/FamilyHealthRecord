@@ -15,6 +15,14 @@ public final class Models {
         public String relationship = "";
         /** Typed for the emergency card, in addition to the active reminders. */
         public String currentMedicines = "";
+        /** Optional insurance details; empty when not recorded. */
+        public String insProvider = "", insPolicy = "", insHolder = "", insValidTill = "",
+                insHelpline = "", insNotes = "";
+
+        public boolean hasInsurance() {
+            return !insProvider.isEmpty() || !insPolicy.isEmpty() || !insHolder.isEmpty()
+                    || !insValidTill.isEmpty() || !insHelpline.isEmpty() || !insNotes.isEmpty();
+        }
     }
 
     public static class Avoid {

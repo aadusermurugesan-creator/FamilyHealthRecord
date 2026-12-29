@@ -20,8 +20,8 @@ android {
         applicationId 'com.tsi.kidsmed'
         minSdk 24
         targetSdk 36
-        versionCode 17   // 15 was APK 5.8, 16 was 5.9; Play needs a higher number for every upload.
-        versionName '6.0'
+        versionCode 18   // 15 was APK 5.8, 16 was 5.9; Play needs a higher number for every upload.
+        versionName '6.1'
     }
 
     signingConfigs {

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.tsi.kidsmed.R;
@@ -39,26 +40,74 @@ public class FamilyListActivity extends BaseActivity {
         for (final Child child : children) {
             String age = Texts.age(this, child.dob, today);
             String detail = child.relationship.isEmpty() ? age
-                    : (age.isEmpty() ? child.relationship : child.relationship + " \u00b7 " + age);
-            ui.memberRow(content, child.name, detail,
+                    : (age.isEmpty() ? Texts.value(this, child.relationship)
+                    : Texts.value(this, child.relationship) + " \u00b7 " + age);
+            List<String> texts = new ArrayList<String>();
+            List<Ui.Tone> tones = new ArrayList<Ui.Tone>();
+            if (!child.bloodGroup.isEmpty() && !"Unknown".equals(child.bloodGroup)) {
+                texts.add(getString(R.string.blood_group) + " " + child.bloodGroup);
+                tones.add(Ui.Tone.INFO);
+            }
+            if (!child.allergies.isEmpty()) {
+                texts.add(getString(R.string.pill_allergy));
+                tones.add(Ui.Tone.DANGER);
+            }
+            if (child.hasInsurance()) {
+                texts.add(getString(R.string.pill_insured));
+                tones.add(Ui.Tone.SUCCESS);
+            }
+            ui.memberCard(content, child.name, detail,
+                    texts.toArray(new String[texts.size()]),
+                    tones.toArray(new Ui.Tone[tones.size()]),
+                    open(child), getString(R.string.member_options, child.name),
                     new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-                            startActivity(intent(ChildActivity.class, CHILD_ID, child.id));
-                        }
-                    }, getString(R.string.delete_person_desc, child.name),
-                    new View.OnClickListener() {
-                        @Override
-                        public void onClick(View v) {
-                            MemberDeletion.confirmAndDelete(FamilyListActivity.this, child,
-                                    new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            refresh();
-                                        }
-                                    });
+                            options(child);
                         }
                     });
         }
+    }
+
+    private View.OnClickListener open(final Child child) {
+        return new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(intent(ChildActivity.class, CHILD_ID, child.id));
+            }
+        };
+    }
+
+    /** Open, edit or delete one member. Delete asks for confirmation first. */
+    private void options(final Child child) {
+        BottomSheet.show(this, ui, child.name,
+                new BottomSheet.Item(R.drawable.ic_person, getString(R.string.open_profile),
+                        false, new Runnable() {
+                            @Override
+                            public void run() {
+                                startActivity(intent(ChildActivity.class, CHILD_ID, child.id));
+                            }
+                        }),
+                new BottomSheet.Item(R.drawable.ic_edit, getString(R.string.edit), false,
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                startActivity(intent(ChildFormActivity.class, CHILD_ID, child.id)
+                                        .putExtra(ID, child.id));
+                            }
+                        }),
+                new BottomSheet.Item(R.drawable.ic_delete, getString(R.string.delete), true,
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                MemberDeletion.confirmAndDelete(FamilyListActivity.this, child,
+                                        new Runnable() {
+                                            @Override
+                                            public void run() {
+                                                refresh();
+                                            }
+                                        });
+                            }
+                        }));
     }
 }

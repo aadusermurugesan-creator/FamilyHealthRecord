@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 
 import com.tsi.kidsmed.R;
+import com.tsi.kidsmed.data.AutoBackup;
 
 /** Other tools and information about where data is kept. */
 public class MoreActivity extends BaseActivity {
@@ -18,6 +19,12 @@ public class MoreActivity extends BaseActivity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         titles(getString(R.string.nav_more), null);
+    }
+
+    /** Built again on every return, so the automatic backup status is never out of date. */
+    @Override
+    void refresh() {
+        content.removeAllViews();
         ui.section(content, getString(R.string.more_daily));
         item(R.color.type_visit, R.drawable.ic_bell, getString(R.string.medicine_reminders),
                 getString(R.string.times_set), ReminderListActivity.class);
@@ -33,6 +40,19 @@ public class MoreActivity extends BaseActivity {
         item(R.color.type_purchase, R.drawable.ic_share, getString(R.string.share_doctor),
                 getString(R.string.make_pdf), ShareActivity.class);
         ui.section(content, getString(R.string.more_data));
+        if (AutoBackup.isSetUp(this)) {
+            // Status of the automatic backup: last saved, errors, pause.
+            boolean problem = !AutoBackup.error(this).isEmpty() || AutoBackup.isPaused(this);
+            LinearLayout status = ui.card(content,
+                    problem ? R.drawable.bg_card_alert : R.drawable.bg_card_static);
+            BackupStatus.describe(this, ui, status);
+            ui.textButton(status, getString(R.string.open), new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    startActivity(new Intent(MoreActivity.this, AutoBackupActivity.class));
+                }
+            });
+        }
         item(0, R.drawable.ic_shield, getString(R.string.app_lock),
                 getString(R.string.protect_pin), AppLockActivity.class);
         item(0, R.drawable.ic_backup, getString(R.string.backup_restore),

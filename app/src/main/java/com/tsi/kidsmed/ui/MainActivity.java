@@ -128,7 +128,11 @@ public class MainActivity extends BaseActivity {
                                 EmergencyActivity.class)));
         showNextVaccine(today);
         if (AutoBackup.isSetUp(this)) {
-            showAutoBackup();
+            // The routine status lives under More. The dashboard shows a card only when the
+            // backup needs attention (an error or paused), so a failing backup is never silent.
+            if (!AutoBackup.error(this).isEmpty() || AutoBackup.isPaused(this)) {
+                showAutoBackup();
+            }
         } else {
             showBackupAge(today);
         }

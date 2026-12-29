@@ -29,6 +29,7 @@ public class ChildFormActivity extends BaseActivity {
 
     private Child child;
     private EditText name, dob, height, weight, allergies, history;
+    private EditText insProvider, insPolicy, insHolder, insValid, insHelpline, insNotes;
     private Spinner relationship, gender, blood;
 
     @Override
@@ -54,6 +55,17 @@ public class ChildFormActivity extends BaseActivity {
         allergies = ui.field(health, getString(R.string.allergies), Ui.MULTILINE, child.allergies);
         history = ui.field(health, getString(R.string.history_notes), Ui.MULTILINE, child.history);
         ui.secondary(health, getString(R.string.avoid_after_saving));
+        LinearLayout cover = group(getString(R.string.insurance));
+        ui.secondary(cover, getString(R.string.insurance_hint));
+        insProvider = ui.field(cover, getString(R.string.ins_provider), Ui.NAME, child.insProvider);
+        insPolicy = ui.field(cover, getString(R.string.ins_policy),
+                android.text.InputType.TYPE_CLASS_TEXT
+                | android.text.InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS, child.insPolicy);
+        insHolder = ui.field(cover, getString(R.string.ins_holder), Ui.NAME, child.insHolder);
+        insValid = ui.dateField(cover, getString(R.string.ins_valid), child.insValidTill);
+        insHelpline = ui.field(cover, getString(R.string.ins_helpline),
+                android.text.InputType.TYPE_CLASS_PHONE, child.insHelpline);
+        insNotes = ui.field(cover, getString(R.string.ins_notes), Ui.MULTILINE, child.insNotes);
         ui.primary(dockBar(), getString(R.string.save), new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -97,6 +109,12 @@ public class ChildFormActivity extends BaseActivity {
         child.weight = Ui.value(weight);
         child.allergies = Ui.value(allergies);
         child.history = Ui.value(history);
+        child.insProvider = Ui.value(insProvider);
+        child.insPolicy = Ui.value(insPolicy);
+        child.insHolder = Ui.value(insHolder);
+        child.insValidTill = Ui.date(insValid);
+        child.insHelpline = Ui.value(insHelpline);
+        child.insNotes = Ui.value(insNotes);
         repo.save(child);
         Reminders.rescheduleAll(this);
         if (isNew) {

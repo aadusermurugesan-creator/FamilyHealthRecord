@@ -5,11 +5,11 @@ import java.util.List;
 
 /**
  * The database schema as plain SQL, so that creation and migration can be tested off-device.
-  * Version 1 is app 1.0 and 1.1; 2 is app 2.0; 3 is app 3.0; 4 is app 4.0; 5 is app 5.0 and 5.1; 6 is app 5.2.
+  * Version 1 is app 1.0 and 1.1; 2 is app 2.0; 3 is app 3.0; 4 is app 4.0; 5 is app 5.0 and 5.1; 6 is app 5.2; 7 is app 6.1 (optional insurance details).
  * Migrations never drop data. The table named "child" holds family members of any age.
  */
 public final class Schema {
-    public static final int VERSION = 6;
+    public static final int VERSION = 7;
 
     private static final String ID = "id INTEGER PRIMARY KEY AUTOINCREMENT, ";
     private static final String CHILD_REF =
@@ -67,6 +67,17 @@ public final class Schema {
             "ALTER TABLE reminder ADD COLUMN paused INTEGER NOT NULL DEFAULT 0"};
     }
 
+    private static String[] version7() {
+        return new String[] {
+            // All optional: an empty value means "not recorded".
+            "ALTER TABLE child ADD COLUMN ins_provider TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE child ADD COLUMN ins_policy TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE child ADD COLUMN ins_holder TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE child ADD COLUMN ins_valid TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE child ADD COLUMN ins_helpline TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE child ADD COLUMN ins_notes TEXT NOT NULL DEFAULT ''"};
+    }
+
     /** Statements that build an empty database of the current version. */
     public static List<String> create() {
         List<String> statements = new ArrayList<String>();
@@ -105,6 +116,11 @@ public final class Schema {
                 statements.add(statement);
             }
         }
+        if (fromVersion < 7) {
+            for (String statement : version7()) {
+                statements.add(statement);
+            }
+        }
         return statements;
     }
 
@@ -114,7 +130,10 @@ public final class Schema {
         tables.add(new String[] {"child",
                 "id,name,dob,gender,blood,height,weight,allergies,history"
                         + (version >= 3 ? ",relationship" : "")
-                        + (version >= 4 ? ",current_medicines" : "")});
+                        + (version >= 4 ? ",current_medicines" : "")
+                        + (version >= 7
+                                ? ",ins_provider,ins_policy,ins_holder,ins_valid,ins_helpline,ins_notes"
+                                : "")});
         tables.add(new String[] {"avoid", "id,child_id,name,reason"});
         tables.add(new String[] {
                 "visit", "id,child_id,date,hospital,doctor,symptoms,treatment"});

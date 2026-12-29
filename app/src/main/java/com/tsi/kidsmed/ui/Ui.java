@@ -932,31 +932,42 @@ final class Ui {
         return link;
     }
 
-    /** A member card: avatar, name, detail, and a delete button at the end. */
-    void memberRow(LinearLayout parent, String name, String detail, View.OnClickListener onOpen,
-            String deleteDescription, View.OnClickListener onDelete) {
+    /**
+     * A family member as a card: avatar, name and relationship with age, small status chips
+     * (blood group, allergy, insurance) and a menu button for the other actions. Nothing
+     * destructive sits on the card itself; delete is inside the menu.
+     */
+    void memberCard(LinearLayout parent, String name, String detail, String[] chipTexts,
+            Tone[] chipTones, View.OnClickListener onOpen, String menuDescription,
+            View.OnClickListener onMenu) {
         LinearLayout card = card(parent, onOpen);
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = size(R.dimen.space_m);
-        card.setPadding(pad, pad, size(R.dimen.space_xs), pad);
+        LinearLayout top = new LinearLayout(context);
+        top.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams lead = new LinearLayout.LayoutParams(
                 size(R.dimen.row_picture), size(R.dimen.row_picture));
-        lead.rightMargin = pad;
-        card.addView(avatar(name), lead);
+        lead.rightMargin = size(R.dimen.space_m);
+        top.addView(avatar(name), lead);
         LinearLayout text = column();
         strong(text, name);
         if (detail != null && !detail.isEmpty()) {
             secondary(text, detail);
         }
-        card.addView(text, new LinearLayout.LayoutParams(
+        top.addView(text, new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        ImageButton delete = new ImageButton(context);
-        delete.setImageDrawable(tinted(R.drawable.ic_delete, R.color.danger));
-        delete.setBackgroundResource(R.drawable.bg_icon_button);
-        delete.setContentDescription(deleteDescription);
-        delete.setOnClickListener(onDelete);
-        card.addView(delete, new LinearLayout.LayoutParams(size(R.dimen.touch), size(R.dimen.touch)));
+        top.addView(overflowButton(menuDescription, onMenu));
+        card.addView(top, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        if (chipTexts.length > 0) {
+            FlowLayout flow = new FlowLayout(context, size(R.dimen.space_s));
+            for (int i = 0; i < chipTexts.length; i++) {
+                TextView chip = new TextView(context, null, 0, R.style.Text_Chip);
+                chip.setText(chipTexts[i]);
+                chip.setBackgroundResource(chipTones[i].background);
+                chip.setTextColor(color(chipTones[i].text));
+                flow.addView(chip);
+            }
+            add(card, flow, R.dimen.space_m);
+        }
     }
 
     /** Index into {@link #TINTS} for a record-type colour (0 = brand teal). */
