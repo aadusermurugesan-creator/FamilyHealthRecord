@@ -454,7 +454,9 @@ public final class AutoBackup {
                 }
             }
             prefs(context).edit().putString("versions", kept.toString()).commit();
-        } catch (RuntimeException e) {
+        } catch (Exception e) {
+            // Includes the checked FileNotFoundException that deleteDocument declares in newer
+            // SDKs: tidying old versions must never fail a backup that is already verified.
             Log.e("AutoBackup", "Could not tidy old versions", e);
         }
     }
