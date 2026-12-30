@@ -8,10 +8,13 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Switch;
+import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 
 import com.tsi.kidsmed.R;
 import com.tsi.kidsmed.data.AutoBackup;
+import com.tsi.kidsmed.reminder.VoiceAlert;
 
 /** Other tools and information about where data is kept. */
 public class MoreActivity extends BaseActivity {
@@ -39,6 +42,7 @@ public class MoreActivity extends BaseActivity {
                 getString(R.string.find_records), SearchActivity.class);
         item(R.color.type_purchase, R.drawable.ic_share, getString(R.string.share_doctor),
                 getString(R.string.make_pdf), ShareActivity.class);
+        addVoiceSettings();
         ui.section(content, getString(R.string.more_data));
         if (AutoBackup.isSetUp(this)) {
             // Status of the automatic backup: last saved, errors, pause.
@@ -74,6 +78,48 @@ public class MoreActivity extends BaseActivity {
         LinearLayout about = ui.card(content, (View.OnClickListener) null);
         ui.body(about, getString(R.string.data_location));
         ui.secondary(about, getString(R.string.version_note));
+    }
+
+    /**
+     * Voice alert: off means the notification only, on means the notification and a spoken line.
+     * The names switch keeps medicine names out of the spoken line unless the user wants them.
+     */
+    private void addVoiceSettings() {
+        ui.section(content, getString(R.string.voice_title));
+        LinearLayout voice = ui.card(content, (View.OnClickListener) null);
+        final Switch on = setting(voice, getString(R.string.voice_switch), VoiceAlert.isOn(this));
+        ui.secondary(voice, getString(R.string.voice_hint));
+        final Switch names = setting(voice, getString(R.string.voice_names),
+                VoiceAlert.includeNames(this));
+        ui.secondary(voice, getString(R.string.voice_names_hint));
+        names.setEnabled(on.isChecked());
+        on.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton button, boolean checked) {
+                VoiceAlert.setOn(MoreActivity.this, checked);
+                names.setEnabled(checked);
+            }
+        });
+        names.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton button, boolean checked) {
+                VoiceAlert.setIncludeNames(MoreActivity.this, checked);
+            }
+        });
+        ui.secondaryButton(voice, getString(R.string.voice_test_button),
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        VoiceAlert.test(MoreActivity.this);
+                    }
+                });
+    }
+
+    /** A settings switch: saved at once, so it is not part of any unsaved-changes check. */
+    private Switch setting(LinearLayout parent, String label, boolean checked) {
+        Switch view = ui.toggle(parent, label, checked);
+        ui.inputs.remove(view);
+        return view;
     }
 
     /** Restarts the screens so that everything is drawn again in the new language. */

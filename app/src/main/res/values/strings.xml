@@ -570,7 +570,7 @@
     <string name="create_profile">Create another profile</string>
     <string name="your_data">Your data</string>
     <string name="data_location">Photos and PDFs are stored encrypted in this app\'s private storage on this phone. They do not appear in the Gallery app. Uninstalling the app or clearing its data deletes them, so make a backup.</string>
-    <string name="version_note">Version 6.2. The app has no internet access. It records information and gives no medical advice.</string>
+    <string name="version_note">Version 6.3. The app has no internet access. It records information and gives no medical advice.</string>
     <string name="language">Language / மொழி</string>
     <string name="language_detail">English, தமிழ்</string>
     <string name="language_phone">Same as the phone</string>
@@ -868,4 +868,14 @@
     <string name="add_insurance">Add insurance details (optional)</string>
     <string name="ins_expired">Expired</string>
     <string name="tagline">Your Family. Your Health. One Place.</string>
+    <string name="voice_title">Voice alert</string>
+    <string name="voice_switch">Speak medicine reminders aloud</string>
+    <string name="voice_hint">On: the phone speaks a short line with the notification. Off: notification only. Nothing is spoken on silent, vibrate or Do Not Disturb.</string>
+    <string name="voice_names">Include medicine names</string>
+    <string name="voice_names_hint">Off: only the member name is spoken, so nobody nearby hears the medicine.</string>
+    <string name="voice_test_button">Test voice</string>
+    <string name="voice_test">This is how your medicine reminder will sound.</string>
+    <string name="voice_generic">Medicine time for %1$s.</string>
+    <string name="voice_named">Medicine time for %1$s. %2$s.</string>
+    <string name="voice_missing">This phone has no voice for the app language. Install voice data in the phone Text-to-speech settings.</string>
 </resources>

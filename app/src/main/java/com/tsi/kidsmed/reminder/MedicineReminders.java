@@ -99,8 +99,11 @@ public final class MedicineReminders {
         alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, intent);
     }
 
-    /** Shows one dose once, unless it was taken or the reminder changed meanwhile. */
-    static synchronized void show(Context context, long id, String date, String time) {
+    /**
+     * Shows one dose once, unless it was taken or the reminder changed meanwhile. Returns
+     * whether a notification was posted.
+     */
+    static synchronized boolean show(Context context, long id, String date, String time) {
         Repo repo = new Repo(context);
         Reminder r = repo.reminder(id);
         SharedPreferences prefs = prefs(context);
@@ -109,7 +112,7 @@ public final class MedicineReminders {
         if (r == null || !MedicinePlanner.shows(r.paused, r.start, r.end, date)
                 || !MedicinePlanner.times(r.times).contains(time)
                 || shown.contains(key) || repo.isTaken(id, date, time)) {
-            return;
+            return false;
         }
         NotificationManager manager =
                 (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -149,6 +152,7 @@ public final class MedicineReminders {
         }
         kept.add(key);
         prefs.edit().putStringSet(SHOWN, kept).commit();
+        return true;
     }
 
     private static Notification.Action takenAction(Context context, long id, String date,
