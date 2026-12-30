@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">குடும்ப சுகாதாரப் பதிவு</string>
+    <string name="app_name">FamCare</string>
     <string name="save">சேமி</string>
     <string name="cancel">ரத்து செய்</string>
     <string name="delete">நீக்கு</string>
@@ -440,7 +440,7 @@
     <string name="fail_write_failed">காப்புப் பிரதியை எழுத முடியவில்லை.</string>
     <string name="fail_restore_folder">மீட்டெடுப்புக் கோப்புறையை உருவாக்க முடியவில்லை.</string>
     <string name="fail_backup_too_large">இந்தக் காப்புப் பிரதி இந்தப் போனுக்கு மிகப் பெரியது.</string>
-    <string name="fail_not_a_backup">இது முழுமையான Family Health Record காப்புப் பிரதிக் கோப்பு அல்ல.</string>
+    <string name="fail_not_a_backup">இது முழுமையான FamCare காப்புப் பிரதிக் கோப்பு அல்ல.</string>
     <string name="fail_backup_complete_already">காப்புப் பிரதி ஏற்கனவே முடிந்துவிட்டது.</string>
     <string name="fail_protect_failed">காப்புப் பிரதியைப் பாதுகாக்க முடியவில்லை.</string>
     <string name="fail_backup_incomplete">காப்புப் பிரதிக் கோப்பு முழுமையாக இல்லை.</string>
@@ -522,7 +522,7 @@
     <string name="share_subject">உடல்நலச் சுருக்கம்</string>
     <string name="share_pdf">PDF-ஐப் பகிர்</string>
     <string name="pdf_title">உடல்நலச் சுருக்கம்: %1$s</string>
-    <string name="pdf_created">%1$s அன்று Family Health Record செயலியில் உருவாக்கப்பட்டது. செயலியைப் பயன்படுத்துபவர் பதிவு செய்த தகவல்; இது மருத்துவ அறிக்கை அல்ல.</string>
+    <string name="pdf_created">%1$s அன்று FamCare செயலியில் உருவாக்கப்பட்டது. செயலியைப் பயன்படுத்துபவர் பதிவு செய்த தகவல்; இது மருத்துவ அறிக்கை அல்ல.</string>
     <string name="pdf_given">போட்ட தேதி %1$s</string>
     <string name="pdf_skipped">(மேலும் %1$d படங்கள் அல்லது பக்கங்கள் சேர்க்கப்படவில்லை. அவற்றைச் சேர்க்க, குறைவான பதிவுகளைப் பகிரவும்.)</string>
     <string name="pdf_bought">வாங்கப்பட்டது</string>
@@ -570,7 +570,7 @@
     <string name="create_profile">மற்றொரு சுயவிவரத்தை உருவாக்கு</string>
     <string name="your_data">உங்கள் தரவு</string>
     <string name="data_location">படங்களும் PDF-களும் இந்தப் போனில் இந்தச் செயலியின் தனிச் சேமிப்பில் மறையாக்கம் செய்யப்பட்டு உள்ளன. அவை கேலரியில் தெரியாது. செயலியை நீக்கினாலோ தரவை அழித்தாலோ அவையும் அழியும்; எனவே காப்புப் பிரதி எடுக்கவும்.</string>
-    <string name="version_note">பதிப்பு 6.1. செயலிக்கு இணைய அனுமதி இல்லை. இது தகவலைப் பதிவு செய்யும்; மருத்துவ ஆலோசனை தராது.</string>
+    <string name="version_note">பதிப்பு 6.2. செயலிக்கு இணைய அனுமதி இல்லை. இது தகவலைப் பதிவு செய்யும்; மருத்துவ ஆலோசனை தராது.</string>
     <string name="language">மொழி / Language</string>
     <string name="language_detail">தமிழ், English</string>
     <string name="language_phone">போனின் மொழி</string>
@@ -616,7 +616,7 @@
     <string name="about_item">பற்றி மற்றும் தனியுரிமை</string>
     <string name="about_item_detail">செயலி என்ன செய்கிறது, என்ன செய்யாது</string>
     <string name="about_title">பற்றி மற்றும் தனியுரிமை</string>
-    <string name="about_1">Family Health Record உங்கள் சொந்தப் பதிவுகளை வைத்துக்கொள்ளும் செயலி. இது மருத்துவ ஆலோசனை அல்ல; நோயைக் கண்டறியும் கருவியும் அல்ல. எப்போதும் உங்கள் மருத்துவரின் அறிவுரையைப் பின்பற்றுங்கள்.</string>
+    <string name="about_1">FamCare உங்கள் சொந்தப் பதிவுகளை வைத்துக்கொள்ளும் செயலி. இது மருத்துவ ஆலோசனை அல்ல; நோயைக் கண்டறியும் கருவியும் அல்ல. எப்போதும் உங்கள் மருத்துவரின் அறிவுரையைப் பின்பற்றுங்கள்.</string>
     <string name="about_2">உங்கள் தரவு இந்தப் போனிலேயே இருக்கும். கணக்கு எதுவும் இல்லை; செயலிக்கே இணைய அனுமதியும் இல்லை.</string>
     <string name="about_3">\"இந்த மருந்தைப் பற்றி இணையத்தில் படிக்க\" என்பதைத் தேர்ந்தெடுத்தால், மருந்தின் பெயர் மட்டுமே உங்கள் உலாவிக்கு அனுப்பப்படும். உங்கள் குடும்பத்தைப் பற்றிய வேறு எதுவும் அனுப்பப்படாது.</string>
     <string name="about_4">காப்புப் பிரதிகள் நீங்கள் தேர்ந்தெடுக்கும் கடவுச்சொல்லால் பாதுகாக்கப்படுகின்றன. கடவுச்சொல்லை மீட்க முடியாது: அதை மறந்தால் காப்புப் பிரதியைத் திறக்க முடியாது.</string>
@@ -850,7 +850,7 @@
     </plurals>
     <string name="pdf_header">உடல்நலச் சுருக்கம்</string>
     <string name="pdf_page">பக்கம் %1$d</string>
-    <string name="pdf_footer">குடும்ப உடல்நலப் பதிவு  |  %1$s</string>
+    <string name="pdf_footer">FamCare  |  %1$s</string>
     <string name="insurance">காப்பீட்டு விவரங்கள்</string>
     <string name="insurance_hint">விருப்பத்திற்குரியது. உங்களிடம் உள்ளதை மட்டும் நிரப்பவும்.</string>
     <string name="ins_provider">காப்பீட்டு நிறுவனம்</string>
@@ -867,4 +867,5 @@
     <string name="open_profile">சுயவிவரத்தைத் திற</string>
     <string name="add_insurance">காப்பீட்டு விவரங்களைச் சேர்க்க (விருப்பம்)</string>
     <string name="ins_expired">காலாவதியானது</string>
+    <string name="tagline">உங்கள் குடும்பம். உங்கள் ஆரோக்கியம். ஒரே இடத்தில்.</string>
 </resources>

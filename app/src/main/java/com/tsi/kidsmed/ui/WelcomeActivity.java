@@ -56,6 +56,9 @@ public class WelcomeActivity extends Activity {
         TextView appName = new TextView(this, null, 0, R.style.Text_HeaderTitle);
         appName.setText(R.string.app_name);
         header.addView(appName);
+        TextView tagline = new TextView(this, null, 0, R.style.Text_HeaderLine);
+        tagline.setText(R.string.tagline);
+        header.addView(tagline);
         column.addView(header, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 

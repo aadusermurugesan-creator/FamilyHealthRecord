@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Family Health Record</string>
+    <string name="app_name">FamCare</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
@@ -440,7 +440,7 @@
     <string name="fail_write_failed">The backup could not be written.</string>
     <string name="fail_restore_folder">Cannot create the restore folder.</string>
     <string name="fail_backup_too_large">Backup is too large for this device.</string>
-    <string name="fail_not_a_backup">This file is not a complete Family Health Record backup.</string>
+    <string name="fail_not_a_backup">This file is not a complete FamCare backup.</string>
     <string name="fail_backup_complete_already">The backup is already complete.</string>
     <string name="fail_protect_failed">Could not protect the backup.</string>
     <string name="fail_backup_incomplete">The backup file is incomplete.</string>
@@ -522,7 +522,7 @@
     <string name="share_subject">Health summary</string>
     <string name="share_pdf">Share PDF</string>
     <string name="pdf_title">Health summary: %1$s</string>
-    <string name="pdf_created">Created %1$s by Family Health Record. Entered by the app user; it is not a medical report.</string>
+    <string name="pdf_created">Created %1$s by FamCare. Entered by the app user; it is not a medical report.</string>
     <string name="pdf_given">Given %1$s</string>
     <string name="pdf_skipped">(%1$d further attached pictures or pages were left out. Share fewer records to include them.)</string>
     <string name="pdf_bought">bought</string>
@@ -570,7 +570,7 @@
     <string name="create_profile">Create another profile</string>
     <string name="your_data">Your data</string>
     <string name="data_location">Photos and PDFs are stored encrypted in this app\'s private storage on this phone. They do not appear in the Gallery app. Uninstalling the app or clearing its data deletes them, so make a backup.</string>
-    <string name="version_note">Version 6.1. The app has no internet access. It records information and gives no medical advice.</string>
+    <string name="version_note">Version 6.2. The app has no internet access. It records information and gives no medical advice.</string>
     <string name="language">Language / மொழி</string>
     <string name="language_detail">English, தமிழ்</string>
     <string name="language_phone">Same as the phone</string>
@@ -616,7 +616,7 @@
     <string name="about_item">About and privacy</string>
     <string name="about_item_detail">What the app does and does not do</string>
     <string name="about_title">About and privacy</string>
-    <string name="about_1">Family Health Record is a personal record keeper. It is not medical advice and not a diagnostic tool. Always follow your doctor\'s instructions.</string>
+    <string name="about_1">FamCare is a personal record keeper. It is not medical advice and not a diagnostic tool. Always follow your doctor\'s instructions.</string>
     <string name="about_2">Your data stays on this phone. There is no account, and the app itself has no internet access.</string>
     <string name="about_3">When you choose \"Read about this medicine online\", only the medicine name is sent to your browser. Nothing else about your family is sent.</string>
     <string name="about_4">Backups are protected with a password you choose. The password cannot be recovered: if you forget it, the backup cannot be opened.</string>
@@ -850,7 +850,7 @@
     </plurals>
     <string name="pdf_header">Health summary</string>
     <string name="pdf_page">Page %1$d</string>
-    <string name="pdf_footer">Family Health Record  |  %1$s</string>
+    <string name="pdf_footer">FamCare  |  %1$s</string>
     <string name="insurance">Insurance details</string>
     <string name="insurance_hint">Optional. Fill in only what you have.</string>
     <string name="ins_provider">Insurance company</string>
@@ -867,4 +867,5 @@
     <string name="open_profile">Open profile</string>
     <string name="add_insurance">Add insurance details (optional)</string>
     <string name="ins_expired">Expired</string>
+    <string name="tagline">Your Family. Your Health. One Place.</string>
 </resources>
